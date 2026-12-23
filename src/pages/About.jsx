@@ -1,27 +1,29 @@
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/useLanguage';
 
 function About() {
+  const { t } = useLanguage();
+  const paragraphs = t('about.paragraphs');
+  const values = t('about.values');
+
   return (
     <main className="inner-page">
       <header className="page-hero">
-        <p className="section-label">من نحن / ABOUT OMNEX</p>
-        <h1>نصمّم الرقمي<br /><span>ليخدم الحقيقي.</span></h1>
-        <p>OMNEX شركة رقمية ناشئة بفريق من ثلاثة أشخاص، نبني حلولاً عملية للمشاريع الصغيرة والمتوسطة في الأردن.</p>
+        <p className="section-label">{t('about.heroEyebrow')}</p>
+        <h1>{t('about.heroTitle')}<br /><span>{t('about.heroTitleHighlight')}</span></h1>
+        <p>{t('about.heroDescription')}</p>
       </header>
       <section className="about-story page-section">
-        <div className="about-statement"><span className="statement-mark">O.</span><p>نبدأ من الزرقاء، ونتطلع إلى خدمة مشاريع محلية في أنحاء الأردن.</p></div>
-        <div className="about-copy"><p className="section-label">بداية واضحة، وشراكة حقيقية</p><h2>أنت تعرف مشروعك.<br />نحن نساعده أن يظهر.</h2><p>نؤمن أن الحضور الرقمي الجيد لا يحتاج إلى تعقيد. نستمع لما يحتاجه عملك، نتفق بوضوح على نطاق المشروع، ثم نصمّم ونطوّر موقعاً يساعد عملاءك على فهم خدماتك والتواصل معك.</p><p>نحن فريق صغير، وهذا يعني تواصلاً مباشراً واهتماماً أكبر بتفاصيل كل مشروع. نستخدم أدوات حديثة وسير عمل ذكي، مع إبقاء القرار دائماً مرتبطاً بما يناسب عملك.</p></div>
+        <div className="about-statement"><span className="statement-mark">O.</span><p>{t('about.statement')}</p></div>
+        <div className="about-copy"><p className="section-label">{t('about.copyEyebrow')}</p><h2>{t('about.copyTitleFirst')}<br />{t('about.copyTitleSecond')}</h2><p>{paragraphs[0]}</p><p>{paragraphs[1]}</p></div>
       </section>
       <section className="values-section">
-        <p className="section-label">قيمنا</p><h2>طريقة عملنا جزء من الحل.</h2>
+        <p className="section-label">{t('about.valuesEyebrow')}</p><h2>{t('about.valuesTitle')}</h2>
         <div className="values-grid">
-          <article><span>01</span><h3>الوضوح</h3><p>نشرح ما سنبنيه وما يحتاجه المشروع من البداية.</p></article>
-          <article><span>02</span><h3>الصدق في النطاق</h3><p>نتفق على المطلوب والتكلفة دون وعود غير مؤكدة.</p></article>
-          <article><span>03</span><h3>أدوات حديثة</h3><p>نواكب تقنيات الويب ونستخدمها لخدمة تجربة أفضل.</p></article>
-          <article><span>04</span><h3>شراكة حقيقية</h3><p>نتعامل مع كل مشروع كعمل يستحق اهتماماً وتعاوناً.</p></article>
+          {values.map(([title, description], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{description}</p></article>)}
         </div>
       </section>
-      <section className="page-cta"><div><p className="section-label">لنبنِ شيئاً معاً</p><h2>عندك مشروع في بالك؟</h2><p>يسعدنا نتعرف على نشاطك ونسمع فكرتك.</p></div><Link to="/contact" className="primary-button">تواصل معنا <span>←</span></Link></section>
+      <section className="page-cta"><div><p className="section-label">{t('about.ctaEyebrow')}</p><h2>{t('about.ctaTitle')}</h2><p>{t('about.ctaDescription')}</p></div><Link to="/contact" className="primary-button">{t('about.ctaAction')} <span aria-hidden="true">←</span></Link></section>
     </main>
   );
 }

@@ -5,7 +5,7 @@ function Navbar() {
   return (
     <nav className="navbar">
       <Link to="/" className="brand">
-        <img src="/omnex-logo.png" alt="OMNEX" />
+        <img src="/omnex-logo.png.png" alt="OMNEX" />
         <span>OMNEX</span>
       </Link>
 

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useLanguage } from '../context/useLanguage';
 
-const WEB3FORMS_ACCESS_KEY = '2d582850-39fc-4879-8db2-49d15d339d08';
+const WEB3FORMS_ACCESS_KEY = 'a06124bd-1863-457c-b57a-2d265eedb536';
 const WHATSAPP_NUMBER = '962791237130';
 
 const initialForm = {
